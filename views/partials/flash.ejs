@@ -1,0 +1,19 @@
+<% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span><%= error %></span>
+        </div>
+        <button type="button" class="alert-close">&times;</button>
+    </div>
+<% } %>
+
+<% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert alert-success">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-circle-check"></i>
+            <span><%= success %></span>
+        </div>
+        <button type="button" class="alert-close">&times;</button>
+    </div>
+<% } %>

@@ -1,0 +1,49 @@
+<header class="navbar">
+    <div class="navbar-container">
+        <a href="<%= token ? '/feed' : '/' %>" class="brand-logo">
+            <img src="/images/logo.jpg" alt="Connectify Logo" class="brand-logo-img">
+            <span>Connectify</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <% if (token && typeof currentUser !== 'undefined' && currentUser) { %>
+                    <li>
+                        <a href="/feed" class="nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'feed' ? 'active' : '' %>" title="Home Feed">
+                            <i class="fa-solid fa-house"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile" class="nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'profile' ? 'active' : '' %>" title="Profile">
+                            <div class="avatar avatar-sm">
+                                <% if (currentUser.profilePicture) { %>
+                                    <img src="<%= currentUser.profilePicture %>" alt="<%= currentUser.name %>">
+                                <% } else { %>
+                                    <div class="avatar-inner">
+                                        <%= currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U' %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/logout" class="nav-link text-danger" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+                    </li>
+                <% } else { %>
+                    <li>
+                        <a href="/login" class="nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'login' ? 'active' : '' %>">
+                            <span>Log In</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/" class="btn btn-primary btn-sm">
+                            <span>Sign Up</span>
+                        </a>
+                    </li>
+                <% } %>
+            </ul>
+        </nav>
+    </div>
+</header>

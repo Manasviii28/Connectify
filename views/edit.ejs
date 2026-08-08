@@ -1,20 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body>
-    <div class="main w-full min-h-screen bg-zinc-900 p-5 text-white">
-        <a class="bg-red-500" href="/logout">logout</a>
-        <h1>update post</h1>
-        <form action="/update/<%=post._id%>" method="post">
-            <textarea class="resize-none text-black bg-zinc-500 "   placeholder="update" name="content"   ><%=post.content%></textarea>
-            <input class="bg-blue-500" type="submit" value="update">
-        </form>   
+<%- include('partials/header', { title: 'Edit Post' }) %>
+<%- include('partials/navbar') %>
+
+<main class="main-content">
+    <div style="max-width: 600px; margin: 2rem auto;">
+        <%- include('partials/flash') %>
+
+        <div class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <h2 style="font-size: 1.4rem;">
+                    <i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> Edit Your Post
+                </h2>
+                <a href="/profile" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-xmark"></i> Cancel
+                </a>
+            </div>
+
+            <form action="/update/<%= post._id %>" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="content" class="form-label">Post Content</label>
+                    <textarea name="content" id="content" class="form-control" rows="5" maxlength="500"><%= post.content %></textarea>
+                </div>
+
+                <% if (post.postImage) { %>
+                    <div style="margin-bottom: 1rem;">
+                        <label class="form-label">Current Photo</label>
+                        <div class="post-media" style="max-height: 200px;">
+                            <img src="<%= post.postImage %>" alt="Current post photo">
+                        </div>
+                    </div>
+                <% } %>
+
+                <div class="form-group">
+                    <label class="form-label"><%= post.postImage ? 'Replace Photo (Optional)' : 'Attach Photo (Optional)' %></label>
+                    <label class="file-upload-label" style="display: flex;">
+                        <input type="file" name="postImage" accept="image/*" class="file-upload-input" onchange="document.getElementById('edit-file-name').textContent = this.files[0] ? this.files[0].name : ''">
+                        <i class="fa-solid fa-image" style="color: var(--accent-pink);"></i>
+                        <span>Select New Photo</span>
+                    </label>
+                    <span id="edit-file-name" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;"></span>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                    <span style="font-size: 0.8rem; color: var(--text-subtle);">
+                        <span id="char-count"><%= post.content ? post.content.length : 0 %></span>/500
+                    </span>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-    
-</body>
-</html>
+</main>
+
+<%- include('partials/footer') %>

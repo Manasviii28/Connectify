@@ -1,0 +1,106 @@
+<% 
+    let authorName = "Anonymous";
+    let authorId = "";
+    let authorPic = "";
+
+    if (post.users && typeof post.users === 'object' && post.users.name) {
+        authorName = post.users.name;
+        authorId = post.users._id ? post.users._id.toString() : "";
+        authorPic = post.users.profilePicture || "";
+    } else if (typeof user !== 'undefined' && user && user.name) {
+        authorName = user.name;
+        authorId = user._id ? user._id.toString() : "";
+        authorPic = user.profilePicture || "";
+    }
+
+    let isOwner = false;
+    if (typeof currentUser !== 'undefined' && currentUser && currentUser._id) {
+        let currentUserIdStr = currentUser._id.toString();
+        if (authorId && authorId === currentUserIdStr) {
+            isOwner = true;
+        } else if (post.users && post.users.toString() === currentUserIdStr) {
+            isOwner = true;
+        }
+    }
+
+    let likesArr = Array.isArray(post.likes) ? post.likes : [];
+    let isLikedByMe = false;
+    if (typeof currentUser !== 'undefined' && currentUser && currentUser._id) {
+        let currentUserIdStr = currentUser._id.toString();
+        isLikedByMe = likesArr.some(id => id.toString() === currentUserIdStr);
+    }
+
+    // Format Date
+    let timeFormatted = "";
+    if (post.createdAt) {
+        let d = new Date(post.createdAt);
+        timeFormatted = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' • ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+%>
+
+<div class="post-card">
+    <div class="post-header">
+        <div class="post-author">
+            <div class="avatar">
+                <% if (authorPic) { %>
+                    <img src="<%= authorPic %>" alt="<%= authorName %>">
+                <% } else { %>
+                    <div class="avatar-inner">
+                        <%= authorName.charAt(0).toUpperCase() %>
+                    </div>
+                <% } %>
+            </div>
+            <div class="author-info">
+                <h4><%= authorName %></h4>
+                <% if (timeFormatted) { %>
+                    <span><%= timeFormatted %></span>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (isOwner) { %>
+            <div class="post-menu">
+                <a href="/edit/<%= post._id %>" class="icon-btn" title="Edit Post">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </a>
+                <a href="/delete/<%= post._id %>" class="icon-btn delete" title="Delete Post" onclick="return confirm('Are you sure you want to delete this post?')">
+                    <i class="fa-solid fa-trash-can"></i>
+                </a>
+            </div>
+        <% } %>
+    </div>
+
+    <% if (post.postImage) { %>
+        <div class="post-media">
+            <img src="<%= post.postImage %>" alt="Post attachment">
+        </div>
+    <% } %>
+
+    <% if (post.content) { %>
+        <div class="post-content">
+            <p><strong><%= authorName %></strong> <%= post.content %></p>
+        </div>
+    <% } %>
+
+    <div class="post-actions">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <form action="/like/<%= post._id %>" method="POST" class="like-form" style="display: inline;">
+                <button type="submit" class="like-btn <%= isLikedByMe ? 'liked' : '' %>">
+                    <i class="<%= isLikedByMe ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+                </button>
+            </form>
+
+            <span class="icon-btn" style="cursor: pointer;">
+                <i class="fa-regular fa-comment" style="font-size: 1.4rem;"></i>
+            </span>
+
+            <span class="icon-btn" style="cursor: pointer;">
+                <i class="fa-regular fa-paper-plane" style="font-size: 1.3rem;"></i>
+            </span>
+        </div>
+
+        <div class="like-count-text">
+            <span class="like-count"><%= likesArr.length %></span> likes
+        </div>
+    </div>
+</div>
