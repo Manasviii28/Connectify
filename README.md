@@ -112,6 +112,65 @@ Connectify is a full-stack social media platform built with Node.js, Express.js,
 
 ---
 
+
+## Installation
+
+Follow these steps to run Connectify locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Manasviii28/Connectify.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Connectify
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Create Environment Variables
+
+Create a `.env` file in the root directory of the project and add the following:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=3000
+```
+
+Replace the placeholder values with your actual MongoDB connection string and JWT secret.
+
+### 5. Start the Application
+
+For development:
+
+```bash
+npm run dev
+```
+
+Or, if your project uses the regular start script:
+
+```bash
+npm start
+```
+
+### 6. Open the Application
+
+Once the server is running, open your browser and visit:
+
+```text
+http://localhost:3000
+```
+
+The Connectify application should now be running locally.
+
 ## 📂 Project Structure
 
 ```text
