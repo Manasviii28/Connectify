@@ -34,7 +34,7 @@
     let timeFormatted = "";
     if (post.createdAt) {
         let d = new Date(post.createdAt);
-        timeFormatted = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' • ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        timeFormatted = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric',timeZone:'asia/kolkata' }) + ' • ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     }
 %>
 
