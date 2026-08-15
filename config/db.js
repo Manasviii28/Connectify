@@ -8,7 +8,7 @@ async function connectdb (){
 
    } 
    catch(err){
-    console.log("something went wrong");
+    console.log(err);
 
    }
 }
