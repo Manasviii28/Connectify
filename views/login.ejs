@@ -2,38 +2,51 @@
 <%- include('partials/navbar', { activeTab: 'login' }) %>
 
 <main class="main-content">
-    <div class="auth-wrapper">
-        <div class="auth-card">
-            <div class="auth-header">
-                <img src="/images/logo.jpg" alt="Connectify Logo" class="brand-logo-img" style="width: 52px; height: 52px; margin: 0 auto 1rem auto; display: block; border-radius: 14px;">
-                <h1>Welcome Back</h1>
-                <p>Enter your credentials to access your Connectify feed.</p>
-            </div>
+    <%- include('partials/flash') %>
 
-            <%- include('partials/flash') %>
-
-            <form action="/login" method="POST">
-                <div class="form-group">
-                    <label for="email" class="form-label">Email Address</label>
-                    <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" required autofocus>
-                </div>
-
-                <div class="form-group">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <label for="password" class="form-label" style="margin-bottom: 0;">Password</label>
-                        <a href="/forgot-password" style="font-size: 0.85rem; color: var(--primary);">Forgot password?</a>
+    <div style="min-height: calc(100vh - 180px); display: flex; align-items: center; justify-content: center;">
+        <div class="auth-card-wrapper">
+            <div class="auth-glass-card">
+                <div class="auth-header">
+                    <div class="brand-badge" style="width: 52px; height: 52px; margin: 0 auto 1.25rem auto;">
+                        <img src="/images/logo.jpg" alt="Connectify Logo">
                     </div>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                    <h2>Welcome Back</h2>
+                    <p>Enter your credentials to access your Connectify feed.</p>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    <span>Sign In</span>
-                </button>
-            </form>
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" required autofocus>
+                        </div>
+                    </div>
 
-            <div class="auth-footer">
-                Don't have an account yet? <a href="/"><strong>Register now</strong></a>
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                            <label for="password" class="form-label" style="margin-bottom: 0;">Password</label>
+                            <a href="/forgot-password" style="font-size: 0.825rem; color: var(--accent-blue);">Forgot password?</a>
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle-btn" title="Toggle password visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Sign In</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account yet? <a href="/"><strong>Register now</strong></a>
+                </div>
             </div>
         </div>
     </div>

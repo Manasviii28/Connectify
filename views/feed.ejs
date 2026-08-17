@@ -4,97 +4,75 @@
 <main class="main-content">
     <%- include('partials/flash') %>
 
-    <div class="feed-grid">
-        <!-- Sidebar User Widget -->
-        <aside class="profile-sidebar-card card">
-            <div class="avatar avatar-lg">
-                <% if (user.profilePicture) { %>
-                    <img src="<%= user.profilePicture %>" alt="<%= user.name %>">
-                <% } else { %>
-                    <div class="avatar-inner">
-                        <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
-                    </div>
-                <% } %>
-            </div>
-            <h2><%= user.name %></h2>
-            <p style="color: var(--ig-muted); font-size: 0.85rem; margin-top: 0.25rem;"><%= user.email %></p>
-            <% if (user.bio) { %>
-                <p style="font-size: 0.9rem; margin-top: 0.75rem; color: var(--ig-dark);">
-                    "<%= user.bio %>"
-                </p>
-            <% } %>
-
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <h3><%= user.posts ? user.posts.length : 0 %></h3>
-                    <p>Posts</p>
+    <div class="feed-layout">
+        <!-- LEFT SIDEBAR NAVIGATION -->
+        <aside class="left-sidebar">
+            <a href="/feed" class="sidebar-brand">
+                <div class="brand-badge">
+                    <img src="/images/logo.jpg" alt="Connectify Logo">
                 </div>
-            </div>
-
-            <a href="/profile" class="btn btn-secondary btn-block btn-sm">
-                <span>View Profile</span>
+                <span class="brand-title">Connectify</span>
             </a>
-        </aside>
 
-        <!-- Main Posts Feed -->
-        <section class="feed-main">
-            <!-- Create Post Card -->
-            <div class="card create-post-card">
-                <div class="create-post-header">
-                    <div class="avatar">
-                        <% if (user.profilePicture) { %>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="/feed" class="sidebar-item-link active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home Feed</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-item-link open-create-modal-trigger">
+                        <i class="fa-solid fa-square-plus" style="color: var(--accent-blue);"></i>
+                        <span>Create Post</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/profile" class="sidebar-item-link">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-user-card">
+                <div class="user-mini-info">
+                    <div class="avatar avatar-sm">
+                        <% if (user && user.profilePicture) { %>
                             <img src="<%= user.profilePicture %>" alt="<%= user.name %>">
                         <% } else { %>
                             <div class="avatar-inner">
-                                <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+                                <%= user && user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
                             </div>
                         <% } %>
                     </div>
-                    <div>
-                        <h4 style="font-size: 0.925rem;"><%= user.name %></h4>
-                        <span style="font-size: 0.8rem; color: var(--ig-muted);">Create a new post</span>
+                    <div style="min-width: 0;">
+                        <div class="user-mini-name"><%= user ? user.name : 'User' %></div>
+                        <div class="user-mini-handle">@<%= user && user.name ? user.name.toLowerCase().replace(/\s+/g, '') : 'user' %></div>
                     </div>
                 </div>
 
-                <form action="/profile" method="POST" enctype="multipart/form-data">
-                    <div class="form-group" style="margin-bottom: 0.75rem;">
-                        <textarea name="content" class="form-control" placeholder="Write a caption..." maxlength="500"></textarea>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <label class="file-upload-label">
-                                <input type="file" name="postImage" accept="image/*" class="file-upload-input" onchange="document.getElementById('feed-file-name').textContent = this.files[0] ? this.files[0].name : ''">
-                                <i class="fa-solid fa-image" style="color: #e11d48;"></i>
-                                <span>Add Photo</span>
-                            </label>
-                            <span id="feed-file-name" style="font-size: 0.8rem; color: var(--ig-muted); text-overflow: ellipsis; max-width: 150px; overflow: hidden; white-space: nowrap;"></span>
-                        </div>
-
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <span style="font-size: 0.8rem; color: var(--ig-muted);">
-                                <span id="char-count">0</span>/500
-                            </span>
-                            <button type="submit" class="btn btn-primary btn-sm">
-                                <span>Share</span>
-                            </button>
-                        </div>
-                    </div>
-                </form>
+                <a href="/logout" class="icon-btn delete" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
             </div>
+        </aside>
 
-            <!-- Posts Feed -->
+        <!-- CENTER FEED CONTENT -->
+        <section class="feed-main">
+            <!-- Feed Posts Stream -->
             <% if (posts && posts.length > 0) { %>
                 <% posts.forEach(function(post) { %>
                     <%- include('partials/post-card', { post: post }) %>
                 <% }); %>
             <% } else { %>
                 <div class="empty-state">
-                    <div class="empty-state-icon">
-                        <i class="fa-regular fa-image"></i>
-                    </div>
+                    <i class="fa-regular fa-images empty-icon"></i>
                     <h3>No Posts Yet</h3>
-                    <p>Start following people or share your first photo to populate your feed.</p>
+                    <p>Be the first creator to share an update or photo on Connectify!</p>
+                    <button type="button" class="btn btn-primary btn-sm open-create-modal-trigger" style="margin-top: 1rem;">
+                        <i class="fa-solid fa-square-plus"></i> Create Post
+                    </button>
                 </div>
             <% } %>
         </section>

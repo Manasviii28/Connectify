@@ -1,11 +1,80 @@
+        <!-- Global Create Post Glass Modal -->
+        <div id="global-create-post-modal" class="modal-backdrop">
+            <div class="modal-dialog" style="max-width: 540px;">
+                <div class="modal-header">
+                    <h3 style="font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem;">
+                        <i class="fa-solid fa-square-plus" style="color: var(--accent-blue);"></i> Create New Post
+                    </h3>
+                    <button type="button" class="icon-btn close-modal-btn" onclick="document.getElementById('global-create-post-modal').classList.remove('active')" title="Close">&times;</button>
+                </div>
+
+                <form action="/profile" method="POST" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="form-group" style="margin-bottom: 0.5rem;">
+                            <textarea name="content" class="form-control" placeholder="What's on your mind today?" maxlength="500" style="min-height: 120px;"></textarea>
+                        </div>
+
+                        <!-- Instant Upload Preview Box -->
+                        <div class="upload-preview-box">
+                            <button type="button" class="remove-preview-btn" title="Remove photo">&times;</button>
+                            <img src="" alt="Selected photo preview">
+                        </div>
+
+                        <div class="create-post-footer" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--glass-border);">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <label class="file-upload-label">
+                                    <input type="file" name="postImage" accept="image/*" class="file-upload-input">
+                                    <i class="fa-solid fa-image" style="color: var(--accent-pink);"></i>
+                                    <span>Add Photo</span>
+                                </label>
+                                <span class="file-name-text" style="font-size: 0.8rem; color: var(--text-muted); text-overflow: ellipsis; max-width: 140px; overflow: hidden; white-space: nowrap;"></span>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">
+                                    <span id="char-count">0</span>/500
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer" style="margin-top: 1rem;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('global-create-post-modal').classList.remove('active')">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Publish Post</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Custom Dark Delete Confirmation Modal -->
+        <div id="delete-modal" class="modal-backdrop">
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <h3 style="font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger-color);"></i> Delete Post?
+                    </h3>
+                </div>
+                <div class="modal-body" style="color: var(--text-secondary); font-size: 0.95rem;">
+                    <p>Are you sure you want to permanently delete this post? This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancel-delete-btn" class="btn btn-secondary btn-sm">Cancel</button>
+                    <a href="#" id="confirm-delete-link" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </div>
+        </div>
+
         <footer class="footer">
-            <div class="footer-container">
-                <p>&copy; <%= new Date().getFullYear() %> <strong>Connectify</strong>. Built with Express.js, MongoDB & EJS.</p>
+            <div style="max-width: 1280px; margin: 0 auto; padding: 0 1.25rem;">
+                <p>&copy; <%= new Date().getFullYear() %> <strong>Connectify</strong> — Discover people. Share ideas. Build connections.</p>
             </div>
         </footer>
     </div>
 
-    <!-- Client side script -->
+    <!-- Client side interactive script -->
     <script src="/javascripts/main.js"></script>
 </body>
 </html>

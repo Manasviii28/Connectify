@@ -1,49 +1,59 @@
-<header class="navbar">
-    <div class="navbar-container">
-        <a href="<%= token ? '/feed' : '/' %>" class="brand-logo">
-            <img src="/images/logo.jpg" alt="Connectify Logo" class="brand-logo-img">
-            <span>Connectify</span>
-        </a>
-
-        <nav>
-            <ul class="nav-links">
-                <% if (token && typeof currentUser !== 'undefined' && currentUser) { %>
-                    <li>
-                        <a href="/feed" class="nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'feed' ? 'active' : '' %>" title="Home Feed">
-                            <i class="fa-solid fa-house"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/profile" class="nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'profile' ? 'active' : '' %>" title="Profile">
-                            <div class="avatar avatar-sm">
-                                <% if (currentUser.profilePicture) { %>
-                                    <img src="<%= currentUser.profilePicture %>" alt="<%= currentUser.name %>">
-                                <% } else { %>
-                                    <div class="avatar-inner">
-                                        <%= currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U' %>
-                                    </div>
-                                <% } %>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/logout" class="nav-link text-danger" title="Logout">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                        </a>
-                    </li>
+<!-- Top Header for Mobile Screens -->
+<header class="mobile-topbar">
+    <a href="<%= token ? '/feed' : '/' %>" class="sidebar-brand">
+        <div class="brand-badge">
+            <img src="/images/logo.jpg" alt="Connectify Logo">
+        </div>
+        <span class="brand-title">Connectify</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <% if (token && typeof currentUser !== 'undefined' && currentUser) { %>
+            <button type="button" class="icon-btn open-create-modal-trigger" title="Create Post">
+                <i class="fa-solid fa-square-plus" style="font-size: 1.35rem; color: var(--accent-blue);"></i>
+            </button>
+            <a href="/profile" class="avatar avatar-sm">
+                <% if (currentUser.profilePicture) { %>
+                    <img src="<%= currentUser.profilePicture %>" alt="<%= currentUser.name %>">
                 <% } else { %>
-                    <li>
-                        <a href="/login" class="nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'login' ? 'active' : '' %>">
-                            <span>Log In</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/" class="btn btn-primary btn-sm">
-                            <span>Sign Up</span>
-                        </a>
-                    </li>
+                    <div class="avatar-inner">
+                        <%= currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U' %>
+                    </div>
                 <% } %>
-            </ul>
-        </nav>
+            </a>
+        <% } else { %>
+            <a href="/login" class="btn btn-primary btn-sm">Sign In</a>
+        <% } %>
     </div>
 </header>
+
+<!-- Bottom Fixed Navigation Bar for Mobile Screens -->
+<% if (token && typeof currentUser !== 'undefined' && currentUser) { %>
+    <nav class="mobile-bottomnav">
+        <ul class="mobile-nav-links">
+            <li>
+                <a href="/feed" class="mobile-nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'feed' ? 'active' : '' %>">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Feed</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="mobile-nav-link open-create-modal-trigger">
+                    <i class="fa-solid fa-square-plus" style="color: var(--accent-blue);"></i>
+                    <span>Create</span>
+                </a>
+            </li>
+            <li>
+                <a href="/profile" class="mobile-nav-link <%= typeof activeTab !== 'undefined' && activeTab === 'profile' ? 'active' : '' %>">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="/logout" class="mobile-nav-link" style="color: var(--danger-color);">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+<% } %>

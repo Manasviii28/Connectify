@@ -1,14 +1,14 @@
-<%- include('partials/header', { title: 'Edit Post' }) %>
+<%- include('partials/header', { title: 'Edit Post — Connectify' }) %>
 <%- include('partials/navbar') %>
 
 <main class="main-content">
-    <div style="max-width: 600px; margin: 2rem auto;">
+    <div style="max-width: 620px; margin: 2rem auto;">
         <%- include('partials/flash') %>
 
         <div class="card">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
-                <h2 style="font-size: 1.4rem;">
-                    <i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> Edit Your Post
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
+                <h2 style="font-size: 1.35rem; display: flex; align-items: center; gap: 0.6rem;">
+                    <i class="fa-solid fa-pen-to-square" style="color: var(--accent-blue);"></i> Edit Your Post
                 </h2>
                 <a href="/profile" class="btn btn-secondary btn-sm">
                     <i class="fa-solid fa-xmark"></i> Cancel
@@ -17,37 +17,48 @@
 
             <form action="/update/<%= post._id %>" method="POST" enctype="multipart/form-data">
                 <div class="form-group">
-                    <label for="content" class="form-label">Post Content</label>
+                    <label for="content" class="form-label">Post Caption / Text</label>
                     <textarea name="content" id="content" class="form-control" rows="5" maxlength="500"><%= post.content %></textarea>
                 </div>
 
                 <% if (post.postImage) { %>
-                    <div style="margin-bottom: 1rem;">
-                        <label class="form-label">Current Photo</label>
-                        <div class="post-media" style="max-height: 200px;">
-                            <img src="<%= post.postImage %>" alt="Current post photo">
+                    <div class="form-group">
+                        <label class="form-label">Current Attached Photo</label>
+                        <div class="post-media-container" style="border-radius: var(--radius-md); max-height: 240px;">
+                            <img src="<%= post.postImage %>" alt="Current post photo" style="max-height: 240px; object-fit: cover;">
                         </div>
                     </div>
                 <% } %>
 
                 <div class="form-group">
                     <label class="form-label"><%= post.postImage ? 'Replace Photo (Optional)' : 'Attach Photo (Optional)' %></label>
-                    <label class="file-upload-label" style="display: flex;">
-                        <input type="file" name="postImage" accept="image/*" class="file-upload-input" onchange="document.getElementById('edit-file-name').textContent = this.files[0] ? this.files[0].name : ''">
-                        <i class="fa-solid fa-image" style="color: var(--accent-pink);"></i>
-                        <span>Select New Photo</span>
-                    </label>
-                    <span id="edit-file-name" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;"></span>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <label class="file-upload-label">
+                            <input type="file" name="postImage" accept="image/*" class="file-upload-input">
+                            <i class="fa-solid fa-image" style="color: var(--accent-pink);"></i>
+                            <span>Select New Photo</span>
+                        </label>
+                        <span class="file-name-text" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+                    </div>
+
+                    <div class="upload-preview-box">
+                        <button type="button" class="remove-preview-btn" title="Remove photo">&times;</button>
+                        <img src="" alt="Replacement preview">
+                    </div>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
-                    <span style="font-size: 0.8rem; color: var(--text-subtle);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle);">
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">
                         <span id="char-count"><%= post.content ? post.content.length : 0 %></span>/500
                     </span>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fa-solid fa-check"></i>
-                        <span>Save Changes</span>
-                    </button>
+
+                    <div style="display: flex; gap: 0.75rem;">
+                        <a href="/profile" class="btn btn-secondary btn-sm">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Save Changes</span>
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>

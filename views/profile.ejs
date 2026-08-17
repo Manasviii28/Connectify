@@ -4,129 +4,162 @@
 <main class="main-content">
     <%- include('partials/flash') %>
 
-    <!-- Instagram Profile Header (Scaled Up) -->
-    <div class="card" style="margin-bottom: 2rem; border-radius: var(--radius-lg); padding: 2.25rem 2rem;">
-        <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; padding: 0.5rem 0;">
-            <div class="avatar avatar-lg" style="margin-left: 0.5rem;">
-                <% if (user.profilePicture) { %>
-                    <img src="<%= user.profilePicture %>" alt="<%= user.name %>">
-                <% } else { %>
-                    <div class="avatar-inner">
-                        <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
-                    </div>
-                <% } %>
+    <!-- Profile Banner Card -->
+    <div class="profile-banner-card">
+        <div class="cover-banner"></div>
+
+        <div class="profile-header-content">
+            <div class="profile-avatar-row">
+                <div class="avatar avatar-lg">
+                    <% if (user.profilePicture) { %>
+                        <img src="<%= user.profilePicture %>" alt="<%= user.name %>">
+                    <% } else { %>
+                        <div class="avatar-inner">
+                            <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+                        </div>
+                    <% } %>
+                </div>
+
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('edit-profile-drawer').classList.toggle('show')">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Edit Profile</span>
+                </button>
             </div>
 
-            <div style="flex: 1; min-width: 260px;">
-                <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
-                    <h1 style="font-size: 1.85rem; font-weight: 500;"><%= user.name.toLowerCase().replace(/\s+/g, '') %></h1>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('edit-profile-form').toggleAttribute('hidden')">
-                        <span>Edit Profile</span>
-                    </button>
+            <div>
+                <h1 style="font-size: 1.65rem; font-weight: 800;"><%= user.name %></h1>
+                <div style="font-size: 0.9rem; color: var(--accent-blue); font-weight: 600;">
+                    @<%= user.name ? user.name.toLowerCase().replace(/\s+/g, '') : 'user' %>
                 </div>
+            </div>
 
-                <div style="display: flex; gap: 2.5rem; margin-bottom: 1.25rem; font-size: 1.1rem;">
-                    <div><strong><%= user.posts ? user.posts.length : 0 %></strong> posts</div>
-                    <div><strong><%= user.age || 24 %></strong> age</div>
+            <p style="color: var(--text-secondary); font-size: 0.975rem; line-height: 1.6; max-width: 680px;">
+                <%= user.bio || "Welcome to my Connectify profile! 🌟 Sharing stories, ideas, and creative photos." %>
+            </p>
+
+            <div class="profile-stats-grid">
+                <div class="stat-box">
+                    <h4><%= user.posts ? user.posts.length : 0 %></h4>
+                    <span>Posts</span>
                 </div>
-
-                <div>
-                    <h3 style="font-size: 1.1rem; font-weight: 700;"><%= user.name %></h3>
-                    <p style="color: var(--ig-dark); font-size: 1rem; margin-top: 0.35rem; line-height: 1.5;">
-                        <%= user.bio || "Welcome to my Connectify profile! 🌟" %>
-                    </p>
-                    <p style="color: var(--ig-muted); font-size: 0.9rem; margin-top: 0.35rem;">
+                <div class="stat-box">
+                    <h4><%= user.age || 24 %></h4>
+                    <span>Years Old</span>
+                </div>
+                <div class="stat-box">
+                    <h4 style="display: flex; align-items: center; gap: 0.35rem; color: var(--text-muted); font-size: 0.95rem;">
                         <i class="fa-regular fa-envelope"></i> <%= user.email %>
-                    </p>
+                    </h4>
+                    <span>Account Email</span>
                 </div>
+            </div>
+
+            <!-- Collapsible Edit Profile Drawer -->
+            <div id="edit-profile-drawer" class="edit-profile-drawer">
+                <h3 style="font-size: 1.05rem; margin-bottom: 1.25rem;">Update Profile Details</h3>
+                <form action="/profile/edit" method="POST" enctype="multipart/form-data">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-control" value="<%= user.name %>" required>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Age</label>
+                            <input type="number" name="age" class="form-control" value="<%= user.age || '' %>" placeholder="Age">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
+                            <label class="form-label">Bio Description</label>
+                            <input type="text" name="bio" class="form-control" value="<%= user.bio || '' %>" placeholder="Tell the world about yourself...">
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
+                            <label class="form-label">Profile Picture</label>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <label class="file-upload-label">
+                                    <input type="file" name="profilePicture" accept="image/*" class="file-upload-input">
+                                    <i class="fa-solid fa-camera" style="color: var(--accent-blue);"></i>
+                                    <span>Upload New Photo</span>
+                                </label>
+                                <span class="file-name-text" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+                            </div>
+                            <div class="upload-preview-box" style="max-width: 140px; margin-top: 0.75rem;">
+                                <button type="button" class="remove-preview-btn" title="Remove photo">&times;</button>
+                                <img src="" alt="Avatar preview">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.25rem;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('edit-profile-drawer').classList.remove('show')">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
+                    </div>
+                </form>
             </div>
         </div>
+    </div>
 
-        <!-- Inline Edit Profile Form -->
-        <div id="edit-profile-form" hidden style="margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--ig-border-light);">
-            <h3 style="font-size: 1.1rem; margin-bottom: 1.25rem;">Edit Profile Information</h3>
-            <form action="/profile/edit" method="POST" enctype="multipart/form-data" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">Name</label>
-                    <input type="text" name="name" class="form-control" value="<%= user.name %>" required>
+    <div style="max-width: 680px; margin: 0 auto;">
+        <!-- Compact Profile Quick Post Composer -->
+        <div class="card create-post-card" style="padding: 1.1rem 1.35rem; margin-bottom: 1.75rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                <h3 style="font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-square-plus" style="color: var(--accent-blue);"></i> Quick Post
+                </h3>
+            </div>
+            <form action="/profile" method="POST" enctype="multipart/form-data">
+                <div class="form-group" style="margin-bottom: 0.5rem;">
+                    <textarea name="content" class="form-control" placeholder="Share a quick update..." maxlength="500" style="min-height: 80px; font-size: 0.925rem;"></textarea>
                 </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">Age</label>
-                    <input type="number" name="age" class="form-control" value="<%= user.age || '' %>" placeholder="Age">
+
+                <div class="upload-preview-box">
+                    <button type="button" class="remove-preview-btn" title="Remove photo">&times;</button>
+                    <img src="" alt="Selected photo preview">
                 </div>
-                <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
-                    <label class="form-label">Profile Picture</label>
-                    <label class="file-upload-label" style="display: flex;">
-                        <input type="file" name="profilePicture" accept="image/*" class="file-upload-input" onchange="document.getElementById('avatar-file-name').textContent = this.files[0] ? this.files[0].name : ''">
-                        <i class="fa-solid fa-camera"></i>
-                        <span>Change Profile Photo</span>
-                    </label>
-                    <span id="avatar-file-name" style="font-size: 0.85rem; color: var(--ig-muted); margin-top: 0.25rem;"></span>
-                </div>
-                <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
-                    <label class="form-label">Bio</label>
-                    <input type="text" name="bio" class="form-control" value="<%= user.bio || '' %>" placeholder="Bio">
-                </div>
-                <div style="grid-column: 1 / -1; display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem;">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('edit-profile-form').setAttribute('hidden', 'true')">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+
+                <div class="create-post-footer">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <label class="file-upload-label" style="padding: 0.45rem 0.85rem; font-size: 0.825rem;">
+                            <input type="file" name="postImage" accept="image/*" class="file-upload-input">
+                            <i class="fa-solid fa-image" style="color: var(--accent-pink);"></i>
+                            <span>Photo</span>
+                        </label>
+                        <span class="file-name-text" style="font-size: 0.775rem; color: var(--text-muted); text-overflow: ellipsis; max-width: 140px; overflow: hidden; white-space: nowrap;"></span>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 0.85rem;">
+                        <span style="font-size: 0.775rem; color: var(--text-muted);">
+                            <span id="char-count">0</span>/500
+                        </span>
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.4rem 0.85rem; font-size: 0.825rem;">
+                            <span>Share</span>
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
-    </div>
 
-    <!-- Create Post Box -->
-    <div class="card create-post-card">
-        <h3 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">
-            <i class="fa-solid fa-square-plus" style="color: var(--ig-blue);"></i> New Post
-        </h3>
-        <form action="/profile" method="POST" enctype="multipart/form-data">
-            <div class="form-group">
-                <textarea name="content" class="form-control" placeholder="Write a caption..." maxlength="500"></textarea>
+        <!-- Tab Header -->
+        <div style="display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--glass-border); margin-bottom: 1.75rem;">
+            <div style="padding: 0.75rem 1.5rem; border-bottom: 2px solid var(--accent-blue); color: var(--text-primary); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-grid-2"></i> YOUR POSTS
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <label class="file-upload-label">
-                        <input type="file" name="postImage" accept="image/*" class="file-upload-input" onchange="document.getElementById('profile-file-name').textContent = this.files[0] ? this.files[0].name : ''">
-                        <i class="fa-solid fa-image" style="color: #e11d48;"></i>
-                        <span>Add Photo</span>
-                    </label>
-                    <span id="profile-file-name" style="font-size: 0.85rem; color: var(--ig-muted); text-overflow: ellipsis; max-width: 180px; overflow: hidden; white-space: nowrap;"></span>
-                </div>
-
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                    <span style="font-size: 0.85rem; color: var(--ig-muted);">
-                        <span id="char-count">0</span>/500
-                    </span>
-                    <button type="submit" class="btn btn-primary">
-                        <span>Share</span>
-                    </button>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <!-- Grid Header -->
-    <div style="display: flex; justify-content: center; border-top: 1px solid var(--ig-border); margin-bottom: 1.75rem;">
-        <div style="padding: 0.85rem 1.25rem; border-top: 1px solid var(--ig-dark); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase;">
-            <i class="fa-solid fa-table-cells"></i> POSTS
         </div>
-    </div>
 
-    <!-- User's Own Posts Feed -->
-    <% if (user.posts && user.posts.length > 0) { %>
-        <% user.posts.forEach(function(post) { %>
-            <%- include('partials/post-card', { post: post, user: user }) %>
-        <% }); %>
-    <% } else { %>
-        <div class="empty-state">
-            <div class="empty-state-icon">
-                <i class="fa-solid fa-camera"></i>
+        <!-- User's Own Posts Feed -->
+        <% if (user.posts && user.posts.length > 0) { %>
+            <% user.posts.forEach(function(post) { %>
+                <%- include('partials/post-card', { post: post, user: user }) %>
+            <% }); %>
+        <% } else { %>
+            <div class="empty-state">
+                <i class="fa-solid fa-camera empty-icon"></i>
+                <h3>No Posts Published Yet</h3>
+                <p>When you publish updates or photo stories, they will show up right here on your profile.</p>
             </div>
-            <h3>No Posts Yet</h3>
-            <p>When you share photos or updates, they will appear on your profile.</p>
-        </div>
-    <% } %>
+        <% } %>
+    </div>
 </main>
 
 <%- include('partials/footer') %>

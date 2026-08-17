@@ -10,6 +10,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cookieparser = require("cookie-parser");
 const multer = require("multer");
+const { storage } = require("./config/cloudinary");
 
 const userModel = require("./models/user");
 const postModel = require("./models/post");
@@ -28,37 +29,40 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieparser());
 app.use(express.static(path.join(__dirname, "public")));
 
-// Ensure Upload Directory Exists
-const uploadDir = path.join(__dirname, "public", "images", "uploads");
-if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir, { recursive: true });
-}
+
 
 // Multer Storage Configuration
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, uploadDir);
-    },
-    filename: function (req, file, cb) {
-        const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1E9);
-        cb(null, uniqueSuffix + path.extname(file.originalname));
-    }
-});
-
 const upload = multer({
     storage: storage,
-    limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+    limits: { fileSize: 10 * 1024 * 1024 },
     fileFilter: function (req, file, cb) {
-        const filetypes = /jpeg|jpg|png|gif|webp/;
-        const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
-        const mimetype = filetypes.test(file.mimetype);
-        if (mimetype && extname) {
+        const filetypes = /jpeg|jpg|png|gif|webp|bmp|svg|avif/;
+        const extname = filetypes.test(
+            path.extname(file.originalname).toLowerCase()
+        );
+        const mimetype = filetypes.test(file.mimetype) || (file.mimetype && file.mimetype.startsWith("image/"));
+
+        if (mimetype || extname) {
             return cb(null, true);
         } else {
-            cb(new Error("Only images (jpeg, jpg, png, gif, webp) are allowed"));
+            cb(new Error("Only image files (jpeg, jpg, png, gif, webp, etc.) are allowed"));
         }
     }
 });
+
+// Helper to extract web-accessible Image URL (Cloudinary or local storage)
+function getImageUrl(file) {
+    if (!file) return "";
+    if (file.path && (file.path.startsWith("http://") || file.path.startsWith("https://"))) {
+        return file.path;
+    }
+    if (file.secure_url) {
+        return file.secure_url;
+    }
+    return "/images/uploads/" + file.filename;
+}
+
+
 
 // Flash message locals middleware
 app.use((req, res, next) => {
@@ -198,6 +202,8 @@ app.get("/feed", isloggedin, async (req, res) => {
 
 // 5. User Profile Page
 app.get("/profile", isloggedin, async (req, res) => {
+
+
     try {
         let user = await userModel.findById(req.user.userid).populate({
             path: "posts",
@@ -221,7 +227,7 @@ app.post("/profile/edit", isloggedin, upload.single("profilePicture"), async (re
         };
 
         if (req.file) {
-            updateData.profilePicture = "/images/uploads/" + req.file.filename;
+            updateData.profilePicture = getImageUrl(req.file);
         }
 
         await userModel.findByIdAndUpdate(req.user.userid, updateData);
@@ -234,6 +240,8 @@ app.post("/profile/edit", isloggedin, upload.single("profilePicture"), async (re
 
 // 6. Create Post (Text + Optional Image)
 app.post("/profile", isloggedin, upload.single("postImage"), async (req, res) => {
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
     try {
         let { content } = req.body;
         if ((!content || !content.trim()) && !req.file) {
@@ -247,7 +255,7 @@ app.post("/profile", isloggedin, upload.single("postImage"), async (req, res) =>
         };
 
         if (req.file) {
-            postData.postImage = "/images/uploads/" + req.file.filename;
+            postData.postImage = getImageUrl(req.file);
         }
 
         const post = await postModel.create(postData);
@@ -343,7 +351,7 @@ app.post("/update/:id", isloggedin, upload.single("postImage"), async (req, res)
 
         post.content = content ? content.trim() : "";
         if (req.file) {
-            post.postImage = "/images/uploads/" + req.file.filename;
+            post.postImage = getImageUrl(req.file);
         }
         await post.save();
 
